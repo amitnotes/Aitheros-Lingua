@@ -11,7 +11,20 @@ French-first mobile language app. Master French is the sole launch course.
 
 ## Status
 
-Specifications and plan are in place. The M1 offline Flutter slice is not yet built and tested, so no run or test commands are documented as working yet. They will be added with the build evidence.
+M1 (French offline slice, DEMO) is built and tested on the build host. See `docs/M1_ACCEPTANCE.md` for the matrix and limitations. Not verified: Android build, device run, screenshots.
+
+## Run and test (M1)
+
+From `apps/mobile`, with Flutter 3.50.x on the PATH:
+
+```
+flutter pub get
+flutter analyze
+flutter test test/app_service_test.dart test/core test/data test/widget/learn_widget_test.dart test/widget/shell_widget_test.dart
+flutter run            # needs a connected Android device or emulator
+```
+
+The DEMO fixture is `apps/mobile/assets/fixtures/master_french_demo_pack.json`.
 
 ## Honesty labels
 
