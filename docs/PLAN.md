@@ -31,6 +31,15 @@ Baseline: `docs/PRD.md`, `docs/TECHNICAL_SPEC.md`, `docs/FRENCH_KNOWLEDGE_SPEC.m
 | M6 | Commercial launch gate: 2,000 lemmas, 6,000 sentences, quality and privacy/billing gates | Gate review |
 | M7 | B1–C1 content and courses via configs only after demand validation | Content validation |
 
+## AI, speech and pronunciation architecture (proposed; see ADR 0003)
+
+- Model-agnostic design. Every AI, speech and pronunciation capability sits behind a typed interface in this repository (`TutorGateway`, `SpeechToText`, `ReferenceAudio`, `PronunciationAssessor`).
+- Candidate models named by the owner: Gemma 4 E4B (primary tutor), Gemma 4 12B and Qwen 3.5 9B (upgrade or alternative), Qwen3-8B-FR (French-specialist candidate), Whisper Small or Large V3 Turbo (ASR), Azure French Neural TTS, Azure Pronunciation Assessment (subject to French support and validation), BGE-M3 (embeddings), PostgreSQL with pgvector, Ollama (local), vLLM (production), FastAPI orchestration, Langfuse (observability), FSRS (M2).
+- Whisper is for transcription only. It never assigns pronunciation or phoneme scores.
+- Benchmark plan: 200–500 French learning tasks before any production model choice. No benchmark result is claimed yet.
+- M1: interfaces plus simulated adapters only. No model download, no provider call, no paid service.
+- M2: FastAPI orchestration and FSRS. M4: Whisper adapter, pronunciation benchmark, tutor.
+
 ## M1 acceptance matrix (filled in during the build)
 
 See `docs/M1_ACCEPTANCE.md` once M1 is built.
