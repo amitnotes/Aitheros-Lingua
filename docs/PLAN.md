@@ -31,6 +31,12 @@ Baseline: `docs/PRD.md`, `docs/TECHNICAL_SPEC.md`, `docs/FRENCH_KNOWLEDGE_SPEC.m
 | M6 | Commercial launch gate: 2,000 lemmas, 6,000 sentences, quality and privacy/billing gates | Gate review |
 | M7 | B1–C1 content and courses via configs only after demand validation | Content validation |
 
+## M2 status (backend, local; see ADR 0004)
+
+- Built: FastAPI service in `services/api`, with courses, signed DEMO packs (Ed25519), idempotent review writes, FSRS scheduling (pinned fsrs 6.3.4), sync batches up to 100, error envelope, feature flags off.
+- Tests: 25 pass on SQLite and 25 pass on PostgreSQL 16 locally.
+- Not done: Azure provisioning (needs subscription, credentials and budget), JWKS token verification, Alembic migrations, Blob storage for packs, and client-side FSRS parity.
+
 ## AI, speech and pronunciation architecture (proposed; see ADR 0003)
 
 - Model-agnostic design. Every AI, speech and pronunciation capability sits behind a typed interface in this repository (`TutorGateway`, `SpeechToText`, `ReferenceAudio`, `PronunciationAssessor`).

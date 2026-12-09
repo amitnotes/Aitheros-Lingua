@@ -1,0 +1,909 @@
+{
+  "_notice": "DEMO FIXTURE. Written for the M1 offline slice. Not educator-approved, not licensed content, not a production pack. Every item is labelled demo.",
+  "manifest": {
+    "course_id": "master-french",
+    "version": "demo-m1-0.1.0",
+    "schema": 1,
+    "target_locale": "fr-FR",
+    "explanation_locale": "en",
+    "status": "DEMO",
+    "source": "Written by the project for M1 demo use; no external source."
+  },
+  "lemmas": [
+    {
+      "id": "lem-etre",
+      "lemma": "être",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/ɛtʁ/",
+      "gloss": "to be",
+      "topic": "present-tense basics"
+    },
+    {
+      "id": "lem-avoir",
+      "lemma": "avoir",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/a.vwaʁ/",
+      "gloss": "to have",
+      "topic": "present-tense basics"
+    },
+    {
+      "id": "lem-aller",
+      "lemma": "aller",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/a.le/",
+      "gloss": "to go",
+      "topic": "transport"
+    },
+    {
+      "id": "lem-faire",
+      "lemma": "faire",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/fɛʁ/",
+      "gloss": "to do, to make",
+      "topic": "present-tense basics"
+    },
+    {
+      "id": "lem-parler",
+      "lemma": "parler",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/paʁ.le/",
+      "gloss": "to speak",
+      "topic": "social interaction"
+    },
+    {
+      "id": "lem-manger",
+      "lemma": "manger",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/mɑ̃.ʒe/",
+      "gloss": "to eat",
+      "topic": "dining"
+    },
+    {
+      "id": "lem-boire",
+      "lemma": "boire",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/bwaʁ/",
+      "gloss": "to drink",
+      "topic": "dining"
+    },
+    {
+      "id": "lem-vouloir",
+      "lemma": "vouloir",
+      "pos": "verb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/vu.lwaʁ/",
+      "gloss": "to want",
+      "topic": "social interaction"
+    },
+    {
+      "id": "lem-cafe",
+      "lemma": "café",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/ka.fe/",
+      "gloss": "coffee",
+      "topic": "dining"
+    },
+    {
+      "id": "lem-pain",
+      "lemma": "pain",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/pɛ̃/",
+      "gloss": "bread",
+      "topic": "dining"
+    },
+    {
+      "id": "lem-eau",
+      "lemma": "eau",
+      "pos": "noun",
+      "gender": "f",
+      "article": "l'",
+      "level": "A1",
+      "ipa": "/o/",
+      "gloss": "water",
+      "topic": "dining"
+    },
+    {
+      "id": "lem-maison",
+      "lemma": "maison",
+      "pos": "noun",
+      "gender": "f",
+      "article": "la",
+      "level": "A1",
+      "ipa": "/mɛ.zɔ̃/",
+      "gloss": "house, home",
+      "topic": "home"
+    },
+    {
+      "id": "lem-famille",
+      "lemma": "famille",
+      "pos": "noun",
+      "gender": "f",
+      "article": "la",
+      "level": "A1",
+      "ipa": "/fa.mij/",
+      "gloss": "family",
+      "topic": "family"
+    },
+    {
+      "id": "lem-pere",
+      "lemma": "père",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/pɛʁ/",
+      "gloss": "father",
+      "topic": "family"
+    },
+    {
+      "id": "lem-mere",
+      "lemma": "mère",
+      "pos": "noun",
+      "gender": "f",
+      "article": "la",
+      "level": "A1",
+      "ipa": "/mɛʁ/",
+      "gloss": "mother",
+      "topic": "family"
+    },
+    {
+      "id": "lem-train",
+      "lemma": "train",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/tʁɛ̃/",
+      "gloss": "train",
+      "topic": "transport"
+    },
+    {
+      "id": "lem-gare",
+      "lemma": "gare",
+      "pos": "noun",
+      "gender": "f",
+      "article": "la",
+      "level": "A1",
+      "ipa": "/ɡaʁ/",
+      "gloss": "station",
+      "topic": "transport"
+    },
+    {
+      "id": "lem-billet",
+      "lemma": "billet",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/bi.jɛ/",
+      "gloss": "ticket",
+      "topic": "transport"
+    },
+    {
+      "id": "lem-heure",
+      "lemma": "heure",
+      "pos": "noun",
+      "gender": "f",
+      "article": "l'",
+      "level": "A1",
+      "ipa": "/œʁ/",
+      "gloss": "hour, o'clock",
+      "topic": "time"
+    },
+    {
+      "id": "lem-jour",
+      "lemma": "jour",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/ʒuʁ/",
+      "gloss": "day",
+      "topic": "time"
+    },
+    {
+      "id": "lem-matin",
+      "lemma": "matin",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/ma.tɛ̃/",
+      "gloss": "morning",
+      "topic": "time"
+    },
+    {
+      "id": "lem-soir",
+      "lemma": "soir",
+      "pos": "noun",
+      "gender": "m",
+      "article": "le",
+      "level": "A1",
+      "ipa": "/swaʁ/",
+      "gloss": "evening",
+      "topic": "time"
+    },
+    {
+      "id": "lem-bonjour",
+      "lemma": "bonjour",
+      "pos": "interjection",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/bɔ̃.ʒuʁ/",
+      "gloss": "hello, good day",
+      "topic": "greetings"
+    },
+    {
+      "id": "lem-merci",
+      "lemma": "merci",
+      "pos": "interjection",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/mɛʁ.si/",
+      "gloss": "thank you",
+      "topic": "greetings"
+    },
+    {
+      "id": "lem-oui",
+      "lemma": "oui",
+      "pos": "adverb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/wi/",
+      "gloss": "yes",
+      "topic": "greetings"
+    },
+    {
+      "id": "lem-non",
+      "lemma": "non",
+      "pos": "adverb",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/nɔ̃/",
+      "gloss": "no",
+      "topic": "greetings"
+    },
+    {
+      "id": "lem-un",
+      "lemma": "un",
+      "pos": "numeral",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/œ̃/",
+      "gloss": "one",
+      "topic": "numbers"
+    },
+    {
+      "id": "lem-deux",
+      "lemma": "deux",
+      "pos": "numeral",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/dø/",
+      "gloss": "two",
+      "topic": "numbers"
+    },
+    {
+      "id": "lem-trois",
+      "lemma": "trois",
+      "pos": "numeral",
+      "gender": null,
+      "level": "A1",
+      "ipa": "/tʁwa/",
+      "gloss": "three",
+      "topic": "numbers"
+    },
+    {
+      "id": "lem-ami",
+      "lemma": "ami",
+      "pos": "noun",
+      "gender": "m",
+      "article": "l'",
+      "level": "A1",
+      "ipa": "/a.mi/",
+      "gloss": "friend",
+      "topic": "social interaction"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sen-01",
+      "target": "Je suis français.",
+      "gloss": "I am French.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-etre"
+      ]
+    },
+    {
+      "id": "sen-02",
+      "target": "Bonjour, je m’appelle Léa.",
+      "gloss": "Hello, my name is Léa.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-bonjour"
+      ]
+    },
+    {
+      "id": "sen-03",
+      "target": "Je voudrais un café, s'il vous plaît.",
+      "gloss": "I would like a coffee, please.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-vouloir",
+        "lem-cafe"
+      ]
+    },
+    {
+      "id": "sen-04",
+      "target": "Tu as un ami ?",
+      "gloss": "Do you have a friend?",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-avoir",
+        "lem-ami"
+      ]
+    },
+    {
+      "id": "sen-05",
+      "target": "Nous allons à la gare.",
+      "gloss": "We are going to the station.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-aller",
+        "lem-gare"
+      ]
+    },
+    {
+      "id": "sen-06",
+      "target": "Je parle un peu français.",
+      "gloss": "I speak a little French.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-parler"
+      ]
+    },
+    {
+      "id": "sen-07",
+      "target": "Elle mange du pain le matin.",
+      "gloss": "She eats bread in the morning.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-manger",
+        "lem-pain",
+        "lem-matin"
+      ]
+    },
+    {
+      "id": "sen-08",
+      "target": "Il boit de l'eau.",
+      "gloss": "He drinks water.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-boire",
+        "lem-eau"
+      ]
+    },
+    {
+      "id": "sen-09",
+      "target": "Ma famille habite à Paris.",
+      "gloss": "My family lives in Paris.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-famille"
+      ]
+    },
+    {
+      "id": "sen-10",
+      "target": "Mon père travaille à la maison.",
+      "gloss": "My father works at home.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-pere",
+        "lem-maison"
+      ]
+    },
+    {
+      "id": "sen-11",
+      "target": "Ma mère fait le café.",
+      "gloss": "My mother makes the coffee.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-mere",
+        "lem-faire",
+        "lem-cafe"
+      ]
+    },
+    {
+      "id": "sen-12",
+      "target": "Le train part à huit heures.",
+      "gloss": "The train leaves at eight o'clock.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-train",
+        "lem-heure"
+      ]
+    },
+    {
+      "id": "sen-13",
+      "target": "J'ai un billet pour le train.",
+      "gloss": "I have a ticket for the train.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-avoir",
+        "lem-billet",
+        "lem-train"
+      ]
+    },
+    {
+      "id": "sen-14",
+      "target": "Bonsoir, merci beaucoup.",
+      "gloss": "Good evening, thank you very much.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-merci",
+        "lem-soir"
+      ]
+    },
+    {
+      "id": "sen-15",
+      "target": "Oui, c'est un bon jour.",
+      "gloss": "Yes, it is a good day.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-oui",
+        "lem-jour"
+      ]
+    },
+    {
+      "id": "sen-16",
+      "target": "Non, merci.",
+      "gloss": "No, thank you.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-non",
+        "lem-merci"
+      ]
+    },
+    {
+      "id": "sen-17",
+      "target": "J'ai deux enfants.",
+      "gloss": "I have two children.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-avoir",
+        "lem-deux"
+      ]
+    },
+    {
+      "id": "sen-18",
+      "target": "Il y a trois billets.",
+      "gloss": "There are three tickets.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-trois",
+        "lem-billet"
+      ]
+    },
+    {
+      "id": "sen-19",
+      "target": "Nous sommes un groupe d’amis.",
+      "gloss": "We are a group of friends.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-ami",
+        "lem-un"
+      ]
+    },
+    {
+      "id": "sen-20",
+      "target": "Vous faites quoi ce soir ?",
+      "gloss": "What are you doing this evening?",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-faire",
+        "lem-soir"
+      ]
+    },
+    {
+      "id": "sen-21",
+      "target": "Je vais à la maison.",
+      "gloss": "I am going home.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-aller",
+        "lem-maison"
+      ]
+    },
+    {
+      "id": "sen-22",
+      "target": "Le café est chaud.",
+      "gloss": "The coffee is hot.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-cafe",
+        "lem-etre"
+      ]
+    },
+    {
+      "id": "sen-23",
+      "target": "Je bois de l'eau le matin.",
+      "gloss": "I drink water in the morning.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-boire",
+        "lem-eau",
+        "lem-matin"
+      ]
+    },
+    {
+      "id": "sen-24",
+      "target": "Elle veut manger un pain.",
+      "gloss": "She wants to eat bread.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-vouloir",
+        "lem-manger",
+        "lem-pain"
+      ]
+    },
+    {
+      "id": "sen-25",
+      "target": "Nous parlons de notre famille.",
+      "gloss": "We talk about our family.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-parler",
+        "lem-famille"
+      ]
+    },
+    {
+      "id": "sen-26",
+      "target": "Le matin, je suis à la gare.",
+      "gloss": "In the morning, I am at the station.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-matin",
+        "lem-etre",
+        "lem-gare"
+      ]
+    },
+    {
+      "id": "sen-27",
+      "target": "Ils ont une maison à Lyon.",
+      "gloss": "They have a house in Lyon.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-avoir",
+        "lem-maison"
+      ]
+    },
+    {
+      "id": "sen-28",
+      "target": "Tu es mon ami.",
+      "gloss": "You are my friend.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-etre",
+        "lem-ami"
+      ]
+    },
+    {
+      "id": "sen-29",
+      "target": "Bonjour à tous !",
+      "gloss": "Hello everyone!",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-bonjour"
+      ]
+    },
+    {
+      "id": "sen-30",
+      "target": "Je fais du sport tous les jours.",
+      "gloss": "I do sport every day.",
+      "level": "A1",
+      "lemma_ids": [
+        "lem-faire",
+        "lem-jour"
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr-er-present",
+      "title": "Present tense of -er verbs",
+      "level": "A1",
+      "explanation": "Remove -er from the infinitive and add the ending for each subject. The je form elides before a vowel: j'parle becomes je parle with an e kept in writing when the next word starts with a consonant.",
+      "lemma_ids": [
+        "lem-parler",
+        "lem-manger"
+      ],
+      "conjugation": {
+        "parler": {
+          "je": "parle",
+          "tu": "parles",
+          "il/elle": "parle",
+          "nous": "parlons",
+          "vous": "parlez",
+          "ils/elles": "parlent"
+        },
+        "manger": {
+          "je": "mange",
+          "tu": "manges",
+          "il/elle": "mange",
+          "nous": "mangeons",
+          "vous": "mangez",
+          "ils/elles": "mangent"
+        }
+      },
+      "example_sentence_ids": [
+        "sen-06",
+        "sen-07"
+      ]
+    },
+    {
+      "id": "gr-etre-present",
+      "title": "Present tense of être",
+      "level": "A1",
+      "explanation": "Être is irregular and is used for identity, nationality and location.",
+      "lemma_ids": [
+        "lem-etre"
+      ],
+      "conjugation": {
+        "être": {
+          "je": "suis",
+          "tu": "es",
+          "il/elle": "est",
+          "nous": "sommes",
+          "vous": "êtes",
+          "ils/elles": "sont"
+        }
+      },
+      "example_sentence_ids": [
+        "sen-01",
+        "sen-28"
+      ]
+    },
+    {
+      "id": "gr-avoir-present",
+      "title": "Present tense of avoir",
+      "level": "A1",
+      "explanation": "Avoir is irregular. Before a vowel, je becomes j' (j'ai).",
+      "lemma_ids": [
+        "lem-avoir"
+      ],
+      "conjugation": {
+        "avoir": {
+          "je": "ai",
+          "tu": "as",
+          "il/elle": "a",
+          "nous": "avons",
+          "vous": "avez",
+          "ils/elles": "ont"
+        }
+      },
+      "example_sentence_ids": [
+        "sen-04",
+        "sen-17"
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "lis-01",
+      "transcript_sentence_id": "sen-03",
+      "prompt": "What does the speaker order?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "un café"
+        },
+        {
+          "id": "b",
+          "text": "un pain"
+        },
+        {
+          "id": "c",
+          "text": "de l'eau"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "The sentence says: Je voudrais un café."
+    },
+    {
+      "id": "lis-02",
+      "transcript_sentence_id": "sen-12",
+      "prompt": "When does the train leave?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "à sept heures"
+        },
+        {
+          "id": "b",
+          "text": "à huit heures"
+        },
+        {
+          "id": "c",
+          "text": "à neuf heures"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "The sentence says: à huit heures."
+    },
+    {
+      "id": "lis-03",
+      "transcript_sentence_id": "sen-05",
+      "prompt": "Where are they going?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "à la maison"
+        },
+        {
+          "id": "b",
+          "text": "à la gare"
+        },
+        {
+          "id": "c",
+          "text": "à Paris"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "The sentence says: à la gare."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "mcq",
+      "prompt": "Choose the meaning of « famille ».",
+      "options": [
+        {
+          "id": "o1",
+          "text": "family"
+        },
+        {
+          "id": "o2",
+          "text": "house"
+        },
+        {
+          "id": "o3",
+          "text": "train"
+        }
+      ],
+      "correct_option_id": "o1",
+      "normalization": "option_id",
+      "explanation": "« famille » means family."
+    },
+    {
+      "id": "ex-02",
+      "type": "cloze",
+      "prompt": "Je ___ français. (être)",
+      "answer": "suis",
+      "accent_sensitive": true,
+      "case_insensitive": true,
+      "explanation": "Je suis: first person singular of être.",
+      "lemma_ids": [
+        "lem-etre"
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "cloze",
+      "prompt": "Nous ___ à la gare. (aller)",
+      "answer": "allons",
+      "accent_sensitive": true,
+      "case_insensitive": true,
+      "explanation": "Nous allons: first person plural of aller.",
+      "lemma_ids": [
+        "lem-aller"
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "mcq",
+      "prompt": "Which word means « bread »?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "eau"
+        },
+        {
+          "id": "o2",
+          "text": "pain"
+        },
+        {
+          "id": "o3",
+          "text": "soir"
+        }
+      ],
+      "correct_option_id": "o2",
+      "normalization": "option_id",
+      "explanation": "« pain » means bread."
+    },
+    {
+      "id": "ex-05",
+      "type": "cloze",
+      "prompt": "Ma mère ___ le café. (faire)",
+      "answer": "fait",
+      "accent_sensitive": true,
+      "case_insensitive": true,
+      "explanation": "Elle/il/on fait: third person singular of faire.",
+      "lemma_ids": [
+        "lem-faire"
+      ]
+    },
+    {
+      "id": "ex-06",
+      "type": "cloze",
+      "prompt": "Tu ___ un ami ? (avoir)",
+      "answer": "as",
+      "accent_sensitive": true,
+      "case_insensitive": true,
+      "explanation": "Tu as: second person singular of avoir.",
+      "lemma_ids": [
+        "lem-avoir"
+      ]
+    },
+    {
+      "id": "ex-07",
+      "type": "mcq",
+      "prompt": "What does « merci » mean?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "hello"
+        },
+        {
+          "id": "o2",
+          "text": "thank you"
+        },
+        {
+          "id": "o3",
+          "text": "yes"
+        }
+      ],
+      "correct_option_id": "o2",
+      "normalization": "option_id",
+      "explanation": "« merci » means thank you."
+    },
+    {
+      "id": "ex-08",
+      "type": "cloze",
+      "prompt": "Ils ___ une maison. (avoir)",
+      "answer": "ont",
+      "accent_sensitive": true,
+      "case_insensitive": true,
+      "explanation": "Ils ont: third person plural of avoir.",
+      "lemma_ids": [
+        "lem-avoir"
+      ]
+    }
+  ],
+  "exposure_rules": {
+    "new_items_per_session": 5,
+    "due_review_limit": 10
+  }
+}

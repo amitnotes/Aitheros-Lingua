@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "again_then_easy": {
+      "due_at": "2026-12-10T09:10:00+00:00",
+      "history": [
+        [
+          "2026-12-09T09:00:00+00:00",
+          "again"
+        ],
+        [
+          "2026-12-09T09:10:00+00:00",
+          "easy"
+        ]
+      ],
+      "interval_days": 1.0,
+      "state": "review"
+    },
+    "first_good": {
+      "due_at": "2026-12-09T09:10:00+00:00",
+      "history": [
+        [
+          "2026-12-09T09:00:00+00:00",
+          "good"
+        ]
+      ],
+      "interval_days": 0.006944,
+      "state": "learning"
+    },
+    "good_then_good": {
+      "due_at": "2026-12-26T09:00:00+00:00",
+      "history": [
+        [
+          "2026-12-09T09:00:00+00:00",
+          "good"
+        ],
+        [
+          "2026-12-12T09:00:00+00:00",
+          "good"
+        ]
+      ],
+      "interval_days": 14.0,
+      "state": "review"
+    },
+    "hard_hard_hard": {
+      "due_at": "2026-12-11T09:05:30+00:00",
+      "history": [
+        [
+          "2026-12-09T09:00:00+00:00",
+          "hard"
+        ],
+        [
+          "2026-12-10T09:00:00+00:00",
+          "hard"
+        ],
+        [
+          "2026-12-11T09:00:00+00:00",
+          "hard"
+        ]
+      ],
+      "interval_days": 0.003819,
+      "state": "learning"
+    },
+    "lapse_after_mastery": {
+      "due_at": "2027-01-08T09:10:00+00:00",
+      "history": [
+        [
+          "2026-12-09T09:00:00+00:00",
+          "easy"
+        ],
+        [
+          "2026-12-16T09:00:00+00:00",
+          "easy"
+        ],
+        [
+          "2027-01-08T09:00:00+00:00",
+          "again"
+        ]
+      ],
+      "interval_days": 0.006944,
+      "state": "relearning"
+    }
+  },
+  "scheduler_version": "fsrs-6.3.4-default-params"
+}

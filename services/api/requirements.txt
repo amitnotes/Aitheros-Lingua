@@ -1,0 +1,13 @@
+# Pinned for M2. Verified licences: fsrs MIT, fastapi MIT, sqlalchemy MIT, pyjwt MIT,
+# cryptography Apache-2.0 OR BSD-3-Clause, psycopg BSD-3-Clause, uvicorn BSD-3-Clause.
+fastapi==0.166.0
+uvicorn==0.38.0
+sqlalchemy==2.0.44
+psycopg[binary]==3.2.13
+alembic==1.17.2
+pydantic==2.12.5
+fsrs==6.3.4
+cryptography==46.0.3
+pyjwt==2.10.1
+httpx==0.28.1
+pytest==8.4.2
