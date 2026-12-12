@@ -62,7 +62,9 @@ class _RootState extends State<_Root> {
         }
         if (snap.data!) return const HomeShell();
         return OnboardingPage(
-          onDone: () => setState(() => _onboarded = Future.value(true)),
+          onDone: () => setState(() {
+            _onboarded = Future.value(true);
+          }),
         );
       },
     );
