@@ -5,6 +5,7 @@ import '../learn/learn_page.dart';
 import '../practice/practice_page.dart';
 import '../profile/profile_page.dart';
 import '../speak/speak_page.dart';
+import '../../widgets/brand_header.dart';
 import '../../widgets/common.dart';
 
 /// Five-tab shell: Home, Learn, Practice, Speak, Profile (DESIGN_SYSTEM.md).
@@ -32,7 +33,18 @@ class _HomeShellState extends State<HomeShell> {
       body: Column(
         children: [
           const DemoBanner(),
-          Expanded(child: IndexedStack(index: _index, children: _pages)),
+          Expanded(
+            child: PhoneFrame(
+              child: Column(
+                children: [
+                  BrandHeader(onProfile: () => setState(() => _index = 4)),
+                  const CourseStrip(),
+                  const SizedBox(height: 8),
+                  Expanded(child: IndexedStack(index: _index, children: _pages)),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
       bottomNavigationBar: NavigationBar(
