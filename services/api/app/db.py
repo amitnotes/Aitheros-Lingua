@@ -73,10 +73,10 @@ class Plan(Base):
 DEFAULT_PLANS = [
     {"id": "free", "name": "Free", "price_inr": 0, "period": "none",
      "description": "Essential French learning", "sort_order": 1},
-    {"id": "plus", "name": "Plus", "price_inr": 149, "period": "month",
-     "description": "Expanded curriculum and practice", "sort_order": 2},
-    {"id": "ai_pro", "name": "AI Pro", "price_inr": 299, "period": "month",
-     "description": "AI coaching and speech assessment", "sort_order": 3},
+    {"id": "plus_monthly", "name": "Lingua Plus", "price_inr": 299, "period": "month",
+     "description": "Monthly. Planned: extended lessons, pronunciation insights and AI tutor access.", "sort_order": 2},
+    {"id": "plus_annual", "name": "Lingua Plus", "price_inr": 1999, "period": "year",
+     "description": "Annual. Same features as monthly, billed once a year.", "sort_order": 3},
 ]
 
 
