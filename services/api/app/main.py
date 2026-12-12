@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from . import packs
 from .auth import TokenVerifier, bearer, build_verifier
 from .config import Settings
-from .db import Learner, make_session_factory, utcnow
+from .db import Learner, Plan, make_session_factory, seed_default_plans, utcnow
 from .errors import ApiError, invalid
 from .reviews import record_review
 from .sync import process as process_sync
@@ -54,6 +54,8 @@ def create_app(
     settings.validate()
     verifier: TokenVerifier = build_verifier(settings)
     sessions = session_factory or make_session_factory(settings.database_url)
+    with sessions() as seed_session:
+        seed_default_plans(seed_session)
 
     priv, pub = _load_signing_key(settings)
     if settings.pack_public_key_b64:
@@ -71,6 +73,7 @@ def create_app(
     app = FastAPI(title="Aitheros Lingua API", version="0.2.0-m2")
     app.state.settings = settings
     app.state.pack_public_key = pub  # tests verify published signatures with this key
+    app.state.sessions = sessions  # tests read and edit plan rows through this
 
     @app.exception_handler(ApiError)
     async def _api_error(request: Request, exc: ApiError):  # noqa: ARG001
@@ -112,6 +115,16 @@ def create_app(
              "status": p.signed.manifest["status"]}
             for cid, p in published.items()
         ]}
+
+    @app.get("/v1/plans")
+    def plans():
+        with sessions() as session:
+            rows = session.scalars(select(Plan).where(Plan.active.is_(True)).order_by(Plan.sort_order)).all()
+        return {
+            "plans": [{"id": r.id, "name": r.name, "price_inr": r.price_inr, "period": r.period,
+                       "description": r.description} for r in rows],
+            "notice": "Proposed plans and illustrative prices. No live billing.",
+        }
 
     @app.get("/v1/courses/{course_id}/packs")
     def course_packs(course_id: str):

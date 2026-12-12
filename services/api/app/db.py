@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Boolean, UniqueConstraint, create_engine
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Boolean, UniqueConstraint, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -55,6 +55,37 @@ class ReviewState(Base):
     state: Mapped[str] = mapped_column(String(16))
     state_revision: Mapped[int] = mapped_column(Integer)
     scheduler_version: Mapped[str] = mapped_column(String(64))
+
+
+class Plan(Base):
+    """Subscription plans, editable in the database. Prices are proposed; billing is not live."""
+
+    __tablename__ = "plans"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    name: Mapped[str] = mapped_column(String(64))
+    price_inr: Mapped[int] = mapped_column(Integer)  # whole rupees; 0 for free
+    period: Mapped[str] = mapped_column(String(16))  # month | year | none
+    description: Mapped[str] = mapped_column(String(200))
+    sort_order: Mapped[int] = mapped_column(Integer, default=0)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+DEFAULT_PLANS = [
+    {"id": "free", "name": "Free", "price_inr": 0, "period": "none",
+     "description": "Essential French learning", "sort_order": 1},
+    {"id": "plus", "name": "Plus", "price_inr": 149, "period": "month",
+     "description": "Expanded curriculum and practice", "sort_order": 2},
+    {"id": "ai_pro", "name": "AI Pro", "price_inr": 299, "period": "month",
+     "description": "AI coaching and speech assessment", "sort_order": 3},
+]
+
+
+def seed_default_plans(session) -> None:
+    """Insert the proposed plans only when the table is empty. Later edits in the DB are kept."""
+    if session.scalar(select(Plan.id).limit(1)) is None:
+        for row in DEFAULT_PLANS:
+            session.add(Plan(**row))
+        session.commit()
 
 
 def make_engine(url: str):
