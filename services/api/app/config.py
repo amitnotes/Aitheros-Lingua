@@ -8,8 +8,12 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_FIXTURE = REPO_ROOT / "content" / "fixtures" / "master_french_demo_pack.json"
+# The fixture lives in services/api/content (container and local) or at the repo root.
+# Resolve it without assuming a fixed folder depth, which broke inside the container.
+_FIXTURE_NAME = Path("content") / "fixtures" / "master_french_demo_pack.json"
+_CANDIDATES = [Path(__file__).resolve().parents[1] / _FIXTURE_NAME,
+               Path(__file__).resolve().parents[2] / _FIXTURE_NAME]
+DEFAULT_FIXTURE = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 
 
 @dataclass(frozen=True)
