@@ -122,12 +122,14 @@ def _rebuild_state(session: Session, learner_id: str, course_id: str, item_id: s
 def _result(session: Session, learner_id: str, event: ReviewEvent, duplicate: bool) -> ReviewResult:
     state = session.get(ReviewState, (learner_id, event.course_id, event.item_id))
     assert state is not None
+    # SQLite returns naive datetimes; PostgreSQL returns aware ones. Normalise to UTC.
+    due = state.due_at if state.due_at.tzinfo else state.due_at.replace(tzinfo=dt.timezone.utc)
     return ReviewResult(
         event_id=event.event_id,
         duplicate=duplicate,
         item_id=event.item_id,
         course_id=event.course_id,
-        due_at=state.due_at,
+        due_at=due,
         interval_days=state.interval_days,
         state=state.state,
         state_revision=state.state_revision,
