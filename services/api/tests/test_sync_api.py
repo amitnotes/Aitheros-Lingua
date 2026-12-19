@@ -42,3 +42,24 @@ def test_out_of_order_sync_gives_same_state_as_in_order(client, auth):
     assert in_order["state_revision"] == shuffled["state_revision"] == 3
 
 
+
+
+def test_change_feed_returns_only_items_changed_after_cursor(client, auth):
+    first = _sync(client, auth, [ev(item="lem-etre", rating="good")]).json()
+    cursor = first["next_cursor"]
+    # Nothing new since the cursor: no changes.
+    again = client.post("/v1/me/sync", json={"device_id": str(uuid.UUID(int=3)), "cursor": cursor, "events": []},
+                        headers=auth).json()
+    assert again["changes"] == []
+    # One new review on another item: only that item comes back.
+    new = ev(item="lem-avoir", rating="easy")
+    later = client.post("/v1/me/sync", json={"device_id": str(uuid.UUID(int=3)), "cursor": cursor, "events": [new]},
+                        headers=auth).json()
+    assert [c["item_id"] for c in later["changes"]] == ["lem-avoir"]
+
+
+def test_cursor_must_be_a_whole_number(client, auth):
+    r = client.post("/v1/me/sync", json={"device_id": str(uuid.UUID(int=3)), "cursor": "abc", "events": []},
+                    headers=auth)
+    assert r.status_code == 400
+    assert r.json()["code"] == "invalid_field"
