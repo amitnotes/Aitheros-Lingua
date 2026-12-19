@@ -25,6 +25,7 @@ from .db import Learner, Plan, TutorUsage, make_session_factory, seed_default_pl
 from .errors import ApiError, invalid
 from .reviews import record_review
 from .sync import process as process_sync
+from .speech import Transcriber, clean_audio
 from .tutor import AnthropicProvider, TutorProvider, clean_question
 from .scheduling import SCHEDULER_VERSION
 
@@ -51,6 +52,7 @@ def create_app(
     session_factory: sessionmaker | None = None,
     clock=utcnow,
     tutor_provider: TutorProvider | None = None,
+    transcriber: Transcriber | None = None,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
     settings.validate()
@@ -190,6 +192,27 @@ def create_app(
             ],
         }
 
+    @app.post("/v1/me/transcribe")
+    async def post_transcribe(request: Request, learner: Learner = Depends(current_learner)):
+        if not settings.feature_flags.get("transcription_live", False):
+            raise ApiError(403, "feature_off", "Speech transcription is not switched on in this build.", False)
+        if transcriber is None:
+            raise ApiError(503, "transcriber_not_configured", "No speech model is set on the server.", False)
+        body = await _json(request)
+        audio = clean_audio(_decode_audio(body.get("audio_b64")))
+        language = body.get("language", "fr")
+        if language not in {"fr", "en"}:
+            raise invalid("language must be fr or en", "invalid_field")
+        text = transcriber.transcribe(audio, language)
+        # Transcript only. No pronunciation score is produced here.
+        return {
+            "mode": transcriber.mode,
+            "transcript": text,
+            "model_version": transcriber.model_version,
+            "assessment": "transcript-only",
+            "limitations": ["Transcription is not a pronunciation score."],
+        }
+
     @app.post("/v1/me/sync")
     async def post_sync(request: Request, learner: Learner = Depends(current_learner),
                         session: Session = Depends(get_session)):
@@ -199,6 +222,16 @@ def create_app(
         return out
 
     return app
+
+
+def _decode_audio(value) -> bytes:
+    import base64 as _b64
+    if not isinstance(value, str) or not value:
+        raise invalid("audio_b64 must be base64 text", "invalid_field")
+    try:
+        return _b64.b64decode(value, validate=True)
+    except ValueError as exc:
+        raise invalid("audio_b64 is not valid base64", "invalid_field") from exc
 
 
 async def _json(request: Request) -> dict:
