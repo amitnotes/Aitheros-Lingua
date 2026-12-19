@@ -21,10 +21,11 @@ from sqlalchemy.orm import Session, sessionmaker
 from . import packs
 from .auth import TokenVerifier, bearer, build_verifier
 from .config import Settings
-from .db import Learner, Plan, make_session_factory, seed_default_plans, utcnow
+from .db import Learner, Plan, TutorUsage, make_session_factory, seed_default_plans, utcnow
 from .errors import ApiError, invalid
 from .reviews import record_review
 from .sync import process as process_sync
+from .tutor import AnthropicProvider, TutorProvider, clean_question
 from .scheduling import SCHEDULER_VERSION
 
 
@@ -49,6 +50,7 @@ def create_app(
     settings: Settings | None = None,
     session_factory: sessionmaker | None = None,
     clock=utcnow,
+    tutor_provider: TutorProvider | None = None,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
     settings.validate()
@@ -151,6 +153,42 @@ def create_app(
                                body=body, received_at=clock())
         session.commit()
         return _review_json(result)
+
+    if tutor_provider is None and settings.anthropic_api_key:
+        tutor_provider = AnthropicProvider(settings.anthropic_api_key, settings.tutor_model)
+
+    @app.post("/v1/me/tutor")
+    async def post_tutor(request: Request, learner: Learner = Depends(current_learner),
+                         session: Session = Depends(get_session)):
+        if not settings.feature_flags.get("coach_live", False):
+            raise ApiError(403, "feature_off", "The AI tutor is not switched on in this build.", False)
+        if settings.tutor_monthly_call_limit <= 0:
+            raise ApiError(403, "tutor_disabled", "The AI tutor has no monthly call budget set.", False)
+        if tutor_provider is None:
+            raise ApiError(503, "tutor_not_configured", "The AI tutor has no provider key on the server.", False)
+        body = await _json(request)
+        question = clean_question(body.get("question"))
+        month = clock().strftime("%Y-%m")
+        usage = session.get(TutorUsage, month)
+        if usage is None:
+            usage = TutorUsage(month=month, calls=0)
+            session.add(usage)
+        if usage.calls >= settings.tutor_monthly_call_limit:
+            raise ApiError(429, "tutor_quota_exhausted", "This month's tutor limit is reached. Try next month.", False)
+        usage.calls += 1  # counted before the paid call, so a failed call still uses quota
+        session.commit()
+        reply = tutor_provider.answer(question)
+        return {
+            "mode": tutor_provider.mode,
+            "reply": reply,
+            "examples": [],
+            "feedback": None,
+            "model_version": tutor_provider.model_version,
+            "limitations": [
+                "AI output is not reviewed by a teacher.",
+                "The tutor does not score or change your progress.",
+            ],
+        }
 
     @app.post("/v1/me/sync")
     async def post_sync(request: Request, learner: Learner = Depends(current_learner),

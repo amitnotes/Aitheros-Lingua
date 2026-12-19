@@ -29,6 +29,10 @@ class Settings:
     auth_jwks_url: str | None = None
     # Ed25519 public key (base64) pinned in the app; packs are signed with the matching private key.
     pack_public_key_b64: str | None = None
+    # AI tutor (M4). Key is server-only. A monthly call limit of 0 keeps the tutor off.
+    anthropic_api_key: str | None = None
+    tutor_model: str = "claude-haiku-5-5"
+    tutor_monthly_call_limit: int = 0
     feature_flags: dict[str, bool] = field(default_factory=lambda: {
         "coach_live": False,
         "transcription_live": False,
@@ -50,6 +54,9 @@ class Settings:
             auth_audience=os.environ.get("AUTH_AUDIENCE"),
             auth_jwks_url=os.environ.get("AUTH_JWKS_URL"),
             pack_public_key_b64=os.environ.get("PACK_PUBLIC_KEY_B64"),
+            anthropic_api_key=os.environ.get("ANTHROPIC_API_KEY"),
+            tutor_model=os.environ.get("TUTOR_MODEL", "claude-haiku-5-5"),
+            tutor_monthly_call_limit=int(os.environ.get("TUTOR_MONTHLY_CALL_LIMIT", "0")),
         )
 
     def validate(self) -> None:

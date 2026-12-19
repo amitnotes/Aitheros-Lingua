@@ -57,6 +57,14 @@ class ReviewState(Base):
     scheduler_version: Mapped[str] = mapped_column(String(64))
 
 
+class TutorUsage(Base):
+    """Tutor calls counted per calendar month (UTC). Counted before each paid call."""
+
+    __tablename__ = "tutor_usage"
+    month: Mapped[str] = mapped_column(String(7), primary_key=True)  # YYYY-MM
+    calls: Mapped[int] = mapped_column(Integer, default=0)
+
+
 class Plan(Base):
     """Subscription plans, editable in the database. Prices are proposed; billing is not live."""
 
