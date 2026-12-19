@@ -16,7 +16,6 @@ _CANDIDATES = [Path(__file__).resolve().parents[1] / _FIXTURE_NAME,
 DEFAULT_FIXTURE = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 
 
-@dataclass(frozen=True)
 def _flags_from_env() -> dict[str, bool]:
     flags = {
         "coach_live": False,
@@ -33,6 +32,7 @@ def _flags_from_env() -> dict[str, bool]:
     return flags
 
 
+@dataclass(frozen=True)
 class Settings:
     app_env: str = "production"  # production | development | test
     database_url: str = "sqlite:///./dev.db"
