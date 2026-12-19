@@ -20,7 +20,9 @@ void main() {
     final service = (await tester.runAsync(() => testService()))!;
     await tester.pumpWidget(withService(service, const LearnPage()));
     await settle(tester);
-    await tester.tap(find.text('Sentences'));
+    await tester.tap(find.byType(DropdownButtonFormField<LearnModule>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sentences').last);
     await tester.pumpAndSettle();
     expect(find.text('Je suis français.'), findsOneWidget);
   });
