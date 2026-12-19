@@ -1,15 +1,16 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../core/mastery.dart';
-import '../core/scheduler.dart';
+import '../core/fsrs.dart';
+import '../core/scheduler.dart' show Rating, RatingX;
 
 /// Local, offline persistence for learner state. All writes are transactional.
 /// Review events are append-only; review_state is derived from them.
 class LearningStore {
-  LearningStore(this.db, {this.scheduler = const SimpleSchedulerV1()});
+  LearningStore(this.db) : scheduler = FsrsScheduler();
 
   final Database db;
-  final Scheduler scheduler;
+  final FsrsScheduler scheduler;
 
   static const int schemaVersion = 1;
 
@@ -86,35 +87,30 @@ class LearningStore {
         'item_id': itemId,
         'rating': rating.wire,
         'occurred_at': utc.toIso8601String(),
-        'scheduler_version': scheduler.version,
+        'scheduler_version': FsrsScheduler.version,
       });
 
-      final prevRows = await txn.query('review_state', where: 'item_id = ?', whereArgs: [itemId], limit: 1);
-      double? prevInterval;
-      Rating? prevRating;
-      if (prevRows.isNotEmpty) {
-        prevInterval = (prevRows.first['interval_days'] as num?)?.toDouble();
-        final r = prevRows.first['rating'] as String?;
-        prevRating = r == null ? null : RatingX.parse(r);
-      }
-      final outcome = scheduler.next(
-        rating: rating,
-        now: utc,
-        previousIntervalDays: prevInterval,
-        previousRating: prevRating,
-      );
+      // FSRS state is a pure function of the ordered review history, so rebuild it from
+      // the event log. This matches the server and is correct for out-of-order events.
+      final eventRows = await txn.query('review_events', where: 'item_id = ?', whereArgs: [itemId]);
+      final history = [
+        for (final r in eventRows)
+          (DateTime.parse(r['occurred_at'] as String), FsrsRating.values.byName(r['rating'] as String)),
+      ];
+      final outcome = scheduler.replay(history);
+      final introRows = await txn.query('review_state', columns: ['introduced_at'], where: 'item_id = ?', whereArgs: [itemId], limit: 1);
 
       await txn.insert(
         'review_state',
         {
           'item_id': itemId,
-          'introduced_at': prevRows.isNotEmpty ? prevRows.first['introduced_at'] : utc.toIso8601String(),
+          'introduced_at': introRows.isNotEmpty ? introRows.first['introduced_at'] : utc.toIso8601String(),
           'due_at': outcome.dueAt.toUtc().toIso8601String(),
           'interval_days': outcome.intervalDays,
-          'last_review_at': utc.toIso8601String(),
+          'last_review_at': outcome.card.lastReview!.toUtc().toIso8601String(),
           'rating': rating.wire,
           'state': 'active',
-          'scheduler_version': scheduler.version,
+          'scheduler_version': FsrsScheduler.version,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );

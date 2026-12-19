@@ -24,7 +24,8 @@ void main() {
     final p = await store.progressFor('lem-etre');
     expect(p.introduced, isTrue);
     expect(p.latestRating, Rating.good);
-    expect(p.dueAt, t0.add(const Duration(days: 3)));
+    // FSRS: a first Good moves the card to the 10-minute learning step.
+    expect(p.dueAt, t0.add(const Duration(minutes: 10)));
     expect(p.successfulReviews, 1);
   });
 
@@ -35,8 +36,9 @@ void main() {
     await store.recordReview(eventId: 'ea', itemId: 'a', rating: Rating.again, at: t0, timezone: 'UTC');
     await store.recordReview(eventId: 'eb', itemId: 'b', rating: Rating.hard, at: t0, timezone: 'UTC');
     expect(await store.dueItemIds(t0), isEmpty);
-    expect(await store.dueItemIds(t0.add(const Duration(minutes: 11))), ['a']);
-    expect(await store.dueItemIds(t0.add(const Duration(days: 2))), ['a', 'b']);
+    // FSRS learning steps: Again = 1 minute, first Hard = 5.5 minutes (mean of 1 and 10).
+    expect(await store.dueItemIds(t0.add(const Duration(minutes: 2))), ['a']);
+    expect(await store.dueItemIds(t0.add(const Duration(minutes: 6))), ['a', 'b']);
   });
 
   test('removing a saved item keeps its row and learning history', () async {
@@ -77,5 +79,21 @@ void main() {
     final all = await store.progressForAll();
     expect(all['x']!.introduced, isTrue);
     expect(summarise(all.values, t0).introduced, 1);
+  });
+
+  test('out-of-order reviews give the same FSRS state as in-order reviews', () async {
+    final inOrder = await memoryStore();
+    final outOfOrder = await memoryStore();
+    final t1 = t0.add(const Duration(days: 1));
+    await inOrder.introduce('x', t0);
+    await inOrder.recordReview(eventId: 'a', itemId: 'x', rating: Rating.good, at: t0, timezone: 'UTC');
+    await inOrder.recordReview(eventId: 'b', itemId: 'x', rating: Rating.easy, at: t1, timezone: 'UTC');
+    await outOfOrder.introduce('x', t0);
+    await outOfOrder.recordReview(eventId: 'b', itemId: 'x', rating: Rating.easy, at: t1, timezone: 'UTC');
+    await outOfOrder.recordReview(eventId: 'a', itemId: 'x', rating: Rating.good, at: t0, timezone: 'UTC');
+    final p1 = await inOrder.progressFor('x');
+    final p2 = await outOfOrder.progressFor('x');
+    expect(p2.dueAt, p1.dueAt);
+    expect(p2.intervalDays, p1.intervalDays);
   });
 }
