@@ -1,10 +1,10 @@
 # Aitheros Lingua — Mobile design system v2.0
 
-Source: Google Drive `DESIGN_SYSTEM.md` (shared by owner).
+Source: Google Drive `DESIGN_SYSTEM.md` (shared by owner). Brand architecture, names and tagline: `docs/BRAND.md`.
 
 ## Brand and accessibility
 
-Pure white #FFFFFF canvas; deep indigo #312B62 primary CTA and headers; soft indigo #6254A4 secondary; light lavender #F3F1FA learning cards; charcoal #29273A body; grey #E5E7EB borders. Flat colours, no gradients, gold or heavy shadows. 8dp grid, 16dp margins and cards, 12–16dp radius, 44–48dp hit target, accessible contrast, visible keyboard focus, 320–430dp adaptive layout, large type and screen-reader labels. French diacritics and IPA fonts; no text embedded in app images. Use native controls rather than image replicas.
+Brand architecture (`docs/BRAND.md`): Aitheros.ai, Aitheros Lingua, Master French, Aitheros Lexica; tagline "Learn. Speak. Connect.". Pure white #FFFFFF canvas; deep indigo #312B62 primary CTA and headers; soft indigo #6254A4 secondary; light lavender #F3F1FA learning cards; charcoal #29273A body; grey #E5E7EB borders. Flat colours, no gradients, gold or heavy shadows. 8dp grid, 16dp margins and cards, 12–16dp radius, 44–48dp hit target, accessible contrast, visible keyboard focus, 320–430dp adaptive layout, large type and screen-reader labels. French diacritics and IPA fonts; no text embedded in app images. Use native controls rather than image replicas.
 
 Navigation: Home, Learn, Practice, Speak, Profile. Home shortcuts to Wordbook and Mastery. Learn tabs: Vocabulary, Sentences, Grammar, Listening. Speak offers Pronunciation, Sound Lab and Conversation. French is the sole course; a future course picker stays hidden. One obvious primary action per screen; back preserves session; offline and demo status are visible.
 

@@ -1,6 +1,6 @@
 # Claude Code project instructions
 
-Read `docs/PRD.md`, `docs/TECHNICAL_SPEC.md`, `docs/FRENCH_KNOWLEDGE_SPEC.md` and `docs/DESIGN_SYSTEM.md` before editing.
+Read `docs/PRD.md`, `docs/TECHNICAL_SPEC.md`, `docs/FRENCH_KNOWLEDGE_SPEC.md` and `docs/DESIGN_SYSTEM.md` before editing. Brand names, colours and tagline are in `docs/BRAND.md`.
 
 For any AI, speech or model work, also read `docs/AI_ARCHITECTURE.md` and `docs/adr/0003-model-agnostic-ai-and-speech-architecture.md`. Model choices there are configurable recommendations, not final selections. Inspect the existing repository, propose milestones and ADRs; do not overwrite existing work.
 

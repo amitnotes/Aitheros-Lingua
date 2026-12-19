@@ -72,8 +72,17 @@ class CourseStrip extends StatelessWidget {
       decoration: BoxDecoration(color: Brand.lavender, borderRadius: BorderRadius.circular(12)),
       child: const Row(
         children: [
-          Text('Master French', style: TextStyle(fontWeight: FontWeight.w600, color: Brand.charcoal)),
-          Spacer(),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Master French',
+                    style: TextStyle(fontWeight: FontWeight.w600, color: Brand.indigo, fontSize: 16)),
+                SizedBox(height: 2),
+                Text('Powered by Aitheros Lexica', style: TextStyle(color: Brand.charcoal, fontSize: 12)),
+              ],
+            ),
+          ),
           Text('A1 · Beginner', style: TextStyle(color: Brand.charcoal)),
         ],
       ),
