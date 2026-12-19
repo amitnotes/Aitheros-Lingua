@@ -5,12 +5,13 @@ import datetime as dt
 import uuid
 from dataclasses import dataclass
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .db import Learner, ReviewEvent, ReviewState
 from .errors import conflict, invalid
-from .scheduling import RATINGS, SCHEDULER_VERSION, replay
+from .scheduling import (RATINGS, SCHEDULER_VERSION, apply_review, card_from_json, outcome_of,
+                         replay, _as_utc)
 
 CLOCK_SKEW_TOLERANCE = dt.timedelta(minutes=5)
 
@@ -92,11 +93,34 @@ def record_review(
     )
     session.add(event)
     session.flush()
-    _rebuild_state(session, learner.id, course_id, item_id)
+    _rebuild_state(session, learner.id, course_id, item_id, latest=event)
     return _result(session, learner.id, event, duplicate=False)
 
 
-def _rebuild_state(session: Session, learner_id: str, course_id: str, item_id: str) -> ReviewState:
+def _rebuild_state(session: Session, learner_id: str, course_id: str, item_id: str,
+                   latest: ReviewEvent | None = None) -> ReviewState:
+    """Recompute derived state for one item.
+
+    Fast path: when the new event is strictly the latest in effective time and a state
+    already exists, apply one FSRS step to the stored card. Result is identical to a full
+    replay because replay is an ordered fold. Anything else (late or tied events) replays all.
+    """
+    state = session.get(ReviewState, (learner_id, course_id, item_id))
+    if latest is not None and state is not None and state.state_revision > 0:
+        previous_latest = session.scalar(
+            select(func.max(ReviewEvent.effective_at)).where(
+                ReviewEvent.learner_id == learner_id,
+                ReviewEvent.course_id == course_id,
+                ReviewEvent.item_id == item_id,
+                ReviewEvent.seq != latest.seq,
+            )
+        )
+        if previous_latest is None or _as_utc(latest.effective_at) > _as_utc(previous_latest):
+            card = apply_review(card_from_json(state.card_json), latest.rating, latest.effective_at)
+            _store(state, outcome_of(card), state.state_revision + 1)
+            session.flush()
+            return state
+
     events = session.scalars(
         select(ReviewEvent).where(
             ReviewEvent.learner_id == learner_id,
@@ -105,18 +129,21 @@ def _rebuild_state(session: Session, learner_id: str, course_id: str, item_id: s
         )
     ).all()
     outcome = replay([(e.effective_at, e.rating) for e in events])
-    state = session.get(ReviewState, (learner_id, course_id, item_id))
     if state is None:
         state = ReviewState(learner_id=learner_id, course_id=course_id, item_id=item_id)
         session.add(state)
+    _store(state, outcome, len(events))
+    session.flush()
+    return state
+
+
+def _store(state: ReviewState, outcome, revision: int) -> None:
     state.card_json = outcome.card_json
     state.due_at = outcome.due_at
     state.interval_days = outcome.interval_days
     state.state = outcome.state
-    state.state_revision = len(events)
+    state.state_revision = revision
     state.scheduler_version = SCHEDULER_VERSION
-    session.flush()
-    return state
 
 
 def _result(session: Session, learner_id: str, event: ReviewEvent, duplicate: bool) -> ReviewResult:
