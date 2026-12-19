@@ -1,6 +1,8 @@
 # Claude Code project instructions
 
-Read `docs/PRD.md`, `docs/TECHNICAL_SPEC.md`, `docs/FRENCH_KNOWLEDGE_SPEC.md` and `docs/DESIGN_SYSTEM.md` before editing. Inspect the existing repository, propose milestones and ADRs; do not overwrite existing work.
+Read `docs/PRD.md`, `docs/TECHNICAL_SPEC.md`, `docs/FRENCH_KNOWLEDGE_SPEC.md` and `docs/DESIGN_SYSTEM.md` before editing.
+
+For any AI, speech or model work, also read `docs/AI_ARCHITECTURE.md` and `docs/adr/0003-model-agnostic-ai-and-speech-architecture.md`. Model choices there are configurable recommendations, not final selections. Inspect the existing repository, propose milestones and ADRs; do not overwrite existing work.
 
 - French only; no other courses or hidden paid dependencies.
 - Start M1 offline slice with clearly marked French demo fixtures, local persistence and real navigation; implement FR-01–11, FR-19–20.
