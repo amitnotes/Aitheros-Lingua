@@ -6,7 +6,7 @@ Status: proposed, pending owner review. Every model, provider and service named 
 
 - Launch scope is French only, CEFR A1 to A2, with Master French as the sole course (`CLAUDE.md`).
 - Roadmap: C1 and other languages come later, through configuration and content, after demand is validated (PLAN M6 to M7). No other course is in scope.
-- Native-language explanations (for example English, Hindi, Kannada) are an explanation setting for French learners. They are not separate courses. Their scope needs owner confirmation (see section 11).
+- Explanation languages: the default is French and English. Hindi and Kannada will be added later, by owner decision. They are explanation settings for French learners, not separate courses.
 
 ## 2. Principles
 
@@ -29,7 +29,7 @@ Status: proposed, pending owner review. Every model, provider and service named 
 | Grammar explanation, sentence correction | Tutor gateway, grounded in curated content | Yes (candidate) |
 | Contextual examples, conversational practice | Tutor gateway with retrieval | Yes (candidate) |
 | Quiz and exercise drafting | Offline drafting, then human review | Yes, offline only |
-| Native-language explanation | Tutor gateway, with locale setting | Yes (candidate) |
+| Explanation in French or English | Tutor gateway, with locale setting | Yes (candidate) |
 | Speech-to-text | `SpeechToText` adapter (Whisper candidate) | Speech model |
 | Reference audio | `ReferenceAudio`: licensed recordings or validated TTS | TTS, pre-generated and cached |
 | Pronunciation assessment | `PronunciationAssessor` (nullable scores) | Specialist speech model |
@@ -39,8 +39,9 @@ Status: proposed, pending owner review. Every model, provider and service named 
 | Role | Candidates named by the owner | Status |
 |---|---|---|
 | Everyday French tutor (local, free) | Gemma 4 E4B; Qwen3-8B-FR; Qwen 3.5 9B | Benchmark |
-| Complex tasks and drafting | Gemma 4 12B; GPT (advanced tutoring, validation, fallback) | Benchmark |
-| Hosted tutor (first pilot month, owner-only testing) | Claude API (owner's own key, server-side only, $20/month cap) | Approved for owner testing only; see section 6 |
+| Complex tasks and drafting | Gemma 4 12B; GPT | Benchmark |
+| Default hosted tutor | GPT (owner decision, 2026-12-19). Fallback as configured | Chosen as default; key and spend cap not yet set (section 6) |
+| Configurable alternative hosted tutor | Claude API (owner's own key, server-side only, $20/month cap) | Available by configuration; not the default |
 | Multilingual reasoning | Soket EKA-1; Sarvam 105B | Evaluate |
 | Indian-learner explanations and coaching | Sarvam 30B; BharatGen Param 2 | Evaluate |
 | Lightweight offline Indic assistance | ZenteiQ Dhīr 2B/5B | Evaluate |
@@ -81,7 +82,7 @@ Every response records `model_version`, `mode` and any `limitations`.
 
 - Provider and model are set per task in server configuration (for example `tutor.primary`, `tutor.fallback`, `stt.default`). Changing them is a config change plus a benchmark result.
 - Provider keys are server settings only. They never go in the app, in chat, or in the repository.
-- Hosted paid calls start only after the owner approves the key and the spend cap. For the first month of owner-only testing: Claude API, $20/month cap, with the spend limit also set in the provider console. No paid call runs before both are in place.
+- Hosted paid calls start only after the owner approves the key and the spend cap. The default hosted tutor is GPT. Its key and spend cap are not set yet. If Claude API is selected instead, it uses the owner's own key with a $20/month cap, set in the provider console as well. No paid call runs before the key and cap are in place.
 - Local models (Ollama) are the free default for development. Cloud GPU hosting is not approved.
 - Per-user daily and monthly quotas apply, with an alert before the cap.
 
@@ -112,17 +113,21 @@ Every response records `model_version`, `mode` and any `limitations`.
 - M1 (built, DEMO): interfaces and simulated adapters only. No model call.
 - M2: FastAPI orchestration, router, schema validation, fallback, cache, telemetry hooks, FSRS parity. Tested with fake providers.
 - M3: content review workflow; benchmark dataset drafted.
-- M4: Whisper adapter, pronunciation benchmark, tutor with local model and approved hosted option. Features behind flags until gates pass.
+- M4: Whisper adapter, pronunciation benchmark, tutor with local model and approved hosted option (GPT by default). Features behind flags until gates pass.
 - M5: pilot with 200 to 500 adult learners; cost and quality report.
 
-## 11. Open questions for owner review
+## 11. Owner decisions and open questions
 
-1. Conflicting hosted-model choice: the owner's note lists GPT as the advanced tutor and fallback. The owner's current decision is the Claude API for the first month of owner-only testing, with the key on the server. Both are listed as candidates. Which one is the default in configuration?
-2. Native-language explanations (English, Hindi, Kannada) and "multilingual tutoring" are beyond French-only launch scope. Confirm these are explanation settings only, with no other courses.
-3. Indian models (Sarvam, Param, Dhīr, EKA-1): confirm the evaluation order and whether they are needed before M4.
-4. Licences and commercial terms for every candidate must be checked before use, per `CLAUDE.md`. Not yet verified.
-5. Azure Pronunciation Assessment: confirm French locale support and quality before relying on it.
-6. Whether a Langfuse-hosted or self-hosted instance is required, given privacy rules.
+Decided (owner, 2026-12-19):
+1. Default hosted tutor is GPT. Claude API stays as a configurable option.
+2. Default explanation languages are French and English. Hindi and Kannada are added later.
+
+Open:
+1. GPT key and monthly spend cap are not set. No paid call until both are approved.
+2. Evaluation order for Indian models (Sarvam, Param, Dhīr, EKA-1). Confirm whether any are needed before M4.
+3. Licences and commercial terms for every candidate must be checked before use, per `CLAUDE.md`. Not yet verified.
+4. Azure Pronunciation Assessment: confirm French locale support and quality before relying on it.
+5. Whether a hosted or self-hosted Langfuse instance is required, given privacy rules.
 
 ## 12. Limitations
 
