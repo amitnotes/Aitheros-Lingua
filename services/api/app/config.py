@@ -17,6 +17,22 @@ DEFAULT_FIXTURE = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 
 
 @dataclass(frozen=True)
+def _flags_from_env() -> dict[str, bool]:
+    flags = {
+        "coach_live": False,
+        "transcription_live": False,
+        "pronunciation_live": False,
+        "billing_live": False,
+        "sound_lab": False,
+        "offline_audio": False,
+    }
+    for name in flags:
+        raw = os.environ.get(f"FEATURE_{name.upper()}")
+        if raw is not None:
+            flags[name] = raw.strip().lower() in {"1", "true", "yes", "on"}
+    return flags
+
+
 class Settings:
     app_env: str = "production"  # production | development | test
     database_url: str = "sqlite:///./dev.db"
@@ -57,6 +73,7 @@ class Settings:
             anthropic_api_key=os.environ.get("ANTHROPIC_API_KEY"),
             tutor_model=os.environ.get("TUTOR_MODEL", "claude-haiku-5-5"),
             tutor_monthly_call_limit=int(os.environ.get("TUTOR_MONTHLY_CALL_LIMIT", "0")),
+            feature_flags=_flags_from_env(),
         )
 
     def validate(self) -> None:

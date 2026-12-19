@@ -99,3 +99,13 @@ def test_question_is_validated(tmp_path, auth, bad):
     c = _client(tmp_path, FakeTutor())
     r = c.post("/v1/me/tutor", json={"question": bad}, headers=auth)
     assert r.status_code == 400 and r.json()["code"] == "invalid_field"
+
+
+def test_coach_flag_is_read_from_the_environment(monkeypatch):
+    from app.config import Settings as S
+    monkeypatch.setenv("FEATURE_COACH_LIVE", "true")
+    assert S.from_env().feature_flags["coach_live"] is True
+    monkeypatch.setenv("FEATURE_COACH_LIVE", "false")
+    assert S.from_env().feature_flags["coach_live"] is False
+    monkeypatch.delenv("FEATURE_COACH_LIVE")
+    assert S.from_env().feature_flags["coach_live"] is False
